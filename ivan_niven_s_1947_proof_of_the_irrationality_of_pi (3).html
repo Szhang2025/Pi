@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ivan Niven's 1947 Proof: The Irrationality of π</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- KaTeX CSS & JS for crisp LaTeX typesetting -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#172033',
+                            950: '#0a0f1c'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Academic Banner / Header -->
+    <header class="bg-slate-900 text-white border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-400 mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-indigo-950/80 border border-indigo-800/60">Bulletin of the AMS • 1947</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Elementary Calculus</span>
+                <span class="px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-300">Proof by Contradiction</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4">
+                Ivan Niven’s Proof that <span class="text-indigo-400">$\pi$</span> is Irrational
+            </h1>
+            <p class="text-base sm:text-lg text-slate-300 max-w-3xl leading-relaxed mb-6">
+                Published in a single, remarkable page in 1947, Ivan Niven proved the irrationality of $\pi$ using nothing beyond single-variable calculus. By assuming $\pi = \frac{a}{b}$ for positive integers $a$ and $b$, Niven constructs a family of definite integrals $I_n$ that must simultaneously be <strong>integers</strong> and lie <strong>strictly between $0$ and $1$</strong> for sufficiently large $n$.
+            </p>
+            
+            <!-- High-Level Strategy Pills -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+                    <div class="text-xs font-mono text-indigo-400 uppercase mb-1">Assumption</div>
+                    <div class="text-sm text-slate-200">Suppose $\pi = \frac{a}{b}$ where $a, b \in \mathbb{Z}^+$.</div>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+                    <div class="text-xs font-mono text-emerald-400 uppercase mb-1">Arithmetic Fact</div>
+                    <div class="text-sm text-slate-200">The integral $I = \int_0^\pi f(x)\sin(x)\,dx$ evaluates to an integer.</div>
+                </div>
+                <div class="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4">
+                    <div class="text-xs font-mono text-amber-400 uppercase mb-1">Analytic Contradiction</div>
+                    <div class="text-sm text-slate-200">As $n \to \infty$, $0 < I < \frac{\pi(\pi a)^n}{n!} < 1$, leaving no integer possible.</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
+
+        <!-- SECTION 0: Setup & Proof by Contradiction -->
+        <section aria-labelledby="setup-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+            <div class="border-b border-slate-100 pb-4">
+                <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 font-semibold">Foundation &amp; Setup</span>
+                <h2 id="setup-heading" class="text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">How Proof by Contradiction Works Here</h2>
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+                A real number is called <strong>rational</strong> if it can be written as a fraction $\frac{a}{b}$ of two whole numbers (integers) with $b \neq 0$. Since $\pi > 0$, if $\pi$ were rational, we could write:
+            </p>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center overflow-x-auto">
+                $$\pi = \frac{a}{b} \quad \text{where } a \text{ and } b \text{ are positive integers } (a, b \in \{1, 2, 3, \dots\})$$
+            </div>
+            <p class="text-slate-600 leading-relaxed">
+                Notice that multiplying both sides by $b$ gives the handy relation <strong>$b\pi = a$</strong>, which we will use repeatedly. In a <strong>proof by contradiction</strong>, we temporarily assume $\pi = \frac{a}{b}$ is true and follow valid rules of calculus until we arrive at an impossible statement. Because every step of our math is airtight, the only thing that could be wrong is our starting assumption—forcing us to conclude that $\pi$ cannot be written as $\frac{a}{b}$ (it is <strong>irrational</strong>).
+            </p>
+            <div class="bg-indigo-50/60 border border-indigo-200 rounded-xl p-5 space-y-3">
+                <h3 class="font-bold text-indigo-950 text-base">Introducing Niven’s Custom Helper Polynomial $f(x)$</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Let $n$ be a positive integer that we leave unspecified for now—at the very end of the proof, we are free to pick $n$ to be as huge as we like (for instance, $n = 100$ or $n = 1{,}000{,}000$). Using our assumed integers $a$ and $b$, we define the polynomial:
+                </p>
+                <div class="bg-white border border-indigo-100 rounded-lg p-4 text-center overflow-x-auto">
+                    $$f(x) = \frac{x^n(a - bx)^n}{n!}$$
+                </div>
+                <p class="text-sm text-slate-700 leading-relaxed">
+                    Here, <strong>$n!$</strong> (read <em>"$n$ factorial"</em>) means the product of all positive integers up to $n$: $n! = n \times (n-1) \times (n-2) \times \cdots \times 2 \times 1$. Because $a$, $b$, and $n$ are just fixed numbers, $f(x)$ is simply a polynomial in the variable $x$ of degree $2n$.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION 1: Interactive Step-by-Step Walkthrough -->
+        <section aria-labelledby="walkthrough-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="border-b border-slate-200 bg-slate-50/80 px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h2 id="walkthrough-heading" class="text-xl font-bold text-slate-900">Step-by-Step Proof Walkthrough</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">Select each stage of Niven's argument to read every micro-step in full detail.</p>
+                </div>
+                <!-- Step Navigation Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Proof Steps">
+                    <button id="tab-step-1" onclick="selectStep(1)" role="tab" aria-selected="true"
+                        class="step-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm">
+                        1. Polynomial $f(x)$
+                    </button>
+                    <button id="tab-step-2" onclick="selectStep(2)" role="tab" aria-selected="false"
+                        class="step-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+                        2. Integral $I \in \mathbb{Z}$
+                    </button>
+                    <button id="tab-step-3" onclick="selectStep(3)" role="tab" aria-selected="false"
+                        class="step-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">
+                        3. Bound $0 < I < 1$
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step Content Container -->
+            <div class="p-6 sm:p-8">
+                <!-- STEP 1 PANEL -->
+                <div id="panel-step-1" class="step-panel space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">1</span>
+                        <h3 class="text-lg font-bold text-slate-900">Three Key Properties of the Helper Polynomial $f(x)$</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Recall our polynomial $f(x) = \frac{x^n(a - bx)^n}{n!}$ where $a = b\pi$. Before we integrate anything, let's carefully prove three properties of $f(x)$ and its derivatives $f^{(k)}(x)$ (where $f^{(k)}$ denotes the $k$-th derivative of $f$, and $f^{(0)}(x) = f(x)$).
+                    </p>
+
+                    <!-- Property 1A: Symmetry -->
+                    <div class="bg-indigo-50/40 border border-indigo-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-indigo-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-mono">1A</span>
+                            Mirror Symmetry: $f(\pi - x) = f(x)$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            What happens if we replace every $x$ in $f(x)$ with $(\pi - x)$? Let's substitute carefully and use $b\pi = a$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-indigo-100 space-y-2 text-sm overflow-x-auto">
+                            <div>$$\begin{aligned}
+                            f(\pi - x) &= \frac{(\pi - x)^n \big(a - b(\pi - x)\big)^n}{n!} && \text{(replace } x \text{ by } \pi - x\text{)} \\[6pt]
+                            &= \frac{(\pi - x)^n (a - b\pi + bx)^n}{n!} && \text{(distribute } -b\text{)} \\[6pt]
+                            &= \frac{(\pi - x)^n (a - a + bx)^n}{n!} && \text{(since } b\pi = a\text{)} \\[6pt]
+                            &= \frac{(\pi - x)^n (bx)^n}{n!} = \frac{\big(b(\pi - x)\big)^n x^n}{n!} && \text{(combine } (\pi - x)^n b^n = (b\pi - bx)^n\text{)} \\[6pt]
+                            &= \frac{(a - bx)^n x^n}{n!} = f(x). && \text{(since } b\pi = a\text{)}
+                            \end{aligned}$$</div>
+                        </div>
+                        <p class="text-xs text-slate-600">
+                            <strong>Takeaway:</strong> The graph of $f(x)$ is completely symmetric around the midpoint $x = \frac{\pi}{2}$.
+                        </p>
+                    </div>
+
+                    <!-- Property 1B: Integer Derivatives at x = 0 -->
+                    <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-5 sm:p-6 space-y-4">
+                        <h4 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-mono">1B</span>
+                            Every Derivative at $x = 0$ is an Integer: $f^{(k)}(0) \in \mathbb{Z}$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            First, expand $(a - bx)^n$ using the Binomial Theorem, and multiply through by $x^n$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-emerald-100 text-sm overflow-x-auto">
+                            $$x^n(a - bx)^n = x^n \sum_{j=0}^{n} \binom{n}{j} a^{n-j} (-bx)^j = \sum_{j=0}^{n} \underbrace{\binom{n}{j} a^{n-j} (-b)^j}_{\text{integer } c_{n+j}} x^{n+j}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Because $\binom{n}{j}$, $a$, and $-b$ are all integers, every coefficient $c_m$ is an integer, and the powers of $x$ only range from $m = n$ up to $m = 2n$. Thus, $f(x)$ is a sum of terms of the form $\frac{c_m}{n!} x^m$ for $n \le m \le 2n$. Now take the $k$-th derivative of $x^m$ and plug in $x = 0$:
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-2.5 bg-white rounded-lg p-4 border border-emerald-100">
+                            <li>
+                                <strong>Case 1 ($k < m$):</strong> Differentiating $x^m$ fewer than $m$ times leaves a positive power of $x$ still attached: $\frac{d^k}{dx^k}(x^m) = m(m-1)\cdots(m-k+1)x^{m-k}$. When we plug in $x = 0$, $0^{m-k} = 0$, so this term contributes <strong>$0$</strong>. (In particular, for any $k < n$, <em>every</em> term gives $0$, so $f^{(k)}(0) = 0$.)
+                            </li>
+                            <li>
+                                <strong>Case 2 ($k > m$):</strong> Differentiating $x^m$ more than $m$ times reduces it to a constant at step $m$ and then <strong>$0$</strong> thereafter. (In particular, for any $k > 2n$, $f^{(k)}(0) = 0$.)
+                            </li>
+                            <li>
+                                <strong>Case 3 ($k = m$, where $n \le k \le 2n$):</strong> Differentiating $x^k$ exactly $k$ times gives:
+                                $$\frac{d^k}{dx^k}(x^k) = k(k-1)(k-2)\cdots(2)(1) = k!$$
+                                Multiplying by the coefficient $\frac{c_k}{n!}$ in front of $x^k$, the value at $x = 0$ is:
+                                $$f^{(k)}(0) = c_k \cdot \frac{k!}{n!}$$
+                            </li>
+                        </ul>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Why is $\frac{k!}{n!}$ always an integer when $k \ge n$?</strong> Write out both factorials and cancel the common terms $n \times (n-1) \times \cdots \times 1$:
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-emerald-100 text-sm text-center overflow-x-auto">
+                            $$\frac{k!}{n!} = \frac{k \cdot (k-1) \cdots (n+1) \cdot \cancel{n \cdot (n-1) \cdots 2 \cdot 1}}{\cancel{n \cdot (n-1) \cdots 2 \cdot 1}} = k(k-1)\cdots(n+1)$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            That is a product of whole numbers, so $\frac{k!}{n!}$ is an integer! Since $c_k$ is also an integer, <strong>$f^{(k)}(0) = c_k \frac{k!}{n!}$ is an integer for every $k \ge 0$</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Property 1C: Integer Derivatives at x = pi -->
+                    <div class="bg-sky-50/40 border border-sky-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-sky-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-sky-600 text-white text-xs font-mono">1C</span>
+                            Every Derivative at $x = \pi$ is Also an Integer: $f^{(k)}(\pi) \in \mathbb{Z}$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Start with our symmetry identity $f(\pi - x) = f(x)$ from Property 1A, and differentiate both sides with respect to $x$ using the <strong>Chain Rule</strong> (noting that $\frac{d}{dx}(\pi - x) = -1$):
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-sky-100 text-sm space-y-1.5 overflow-x-auto">
+                            <div>$$\begin{aligned}
+                            \text{1st derivative:} \quad & f'(\pi - x) \cdot (-1) = f'(x) \implies -f'(\pi - x) = f'(x) \\
+                            \text{2nd derivative:} \quad & -f''(\pi - x) \cdot (-1) = f''(x) \implies (-1)^2 f''(\pi - x) = f''(x) \\
+                            &\;\;\vdots \\
+                            \text{$k$-th derivative:} \quad & (-1)^k f^{(k)}(\pi - x) = f^{(k)}(x)
+                            \end{aligned}$$</div>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Now plug in <strong>$x = 0$</strong> into that final equation and multiply both sides by $(-1)^k$:
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-sky-100 text-sm text-center overflow-x-auto">
+                            $$(-1)^k f^{(k)}(\pi) = f^{(k)}(0) \implies f^{(k)}(\pi) = (-1)^k f^{(k)}(0)$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Since $f^{(k)}(0)$ is an integer (by Property 1B) and $(-1)^k$ is either $+1$ or $-1$, <strong>$f^{(k)}(\pi)$ is also an integer for every $k \ge 0$</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 2 PANEL -->
+                <div id="panel-step-2" class="step-panel hidden space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">2</span>
+                        <h3 class="text-lg font-bold text-slate-900">Proving the Definite Integral $I$ is an Integer</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        Now we introduce the star of the proof—the definite integral:
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center overflow-x-auto">
+                        $$I = \int_0^\pi f(x)\sin(x)\,dx$$
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        To evaluate this integral exactly using the Fundamental Theorem of Calculus, we need an antiderivative of $f(x)\sin(x)$. Repeated integration by parts inspires us to define a new polynomial $F(x)$ as the alternating sum of $f$ and its even-order derivatives:
+                    </p>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center overflow-x-auto">
+                        $$F(x) = f(x) - f''(x) + f^{(4)}(x) - f^{(6)}(x) + \cdots + (-1)^n f^{(2n)}(x)$$
+                    </div>
+
+                    <!-- Telescoping Sum Explanation -->
+                    <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-mono">2A</span>
+                            The Telescoping Identity: $F''(x) + F(x) = f(x)$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Differentiate $F(x)$ twice so every derivative order increases by $2$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-emerald-100 text-sm overflow-x-auto">
+                            $$F''(x) = f''(x) - f^{(4)}(x) + f^{(6)}(x) - \cdots + (-1)^{n-1} f^{(2n)}(x) + (-1)^n f^{(2n+2)}(x)$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Now add $F(x)$ and $F''(x)$ together and watch how every middle term cancels out in pairs:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-emerald-100 text-sm overflow-x-auto">
+                            $$\begin{aligned}
+                            F(x) &= f(x) \;\cancel{- f''(x)} \;\cancel{+ f^{(4)}(x)} - \cdots \;\cancel{+ (-1)^n f^{(2n)}(x)} \\
+                            +\; F''(x) &= \qquad\quad \cancel{+ f''(x)} \;\cancel{- f^{(4)}(x)} + \cdots \;\cancel{- (-1)^n f^{(2n)}(x)} + (-1)^n f^{(2n+2)}(x) \\
+                            \hline
+                            F(x) + F''(x) &= f(x) + (-1)^n f^{(2n+2)}(x)
+                            \end{aligned}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Remember from Step 1 that $f(x)$ is a polynomial of degree $2n$. When you differentiate a degree-$2n$ polynomial $2n$ times, you get a constant; differentiate it $2n + 2$ times and you get <strong>$f^{(2n+2)}(x) = 0$</strong>! Therefore:
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-emerald-100 text-sm text-center font-medium">
+                            $$F''(x) + F(x) = f(x)$$
+                        </div>
+                    </div>
+
+                    <!-- Product Rule & Fundamental Theorem of Calculus -->
+                    <div class="bg-indigo-50/40 border border-indigo-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-indigo-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-xs font-mono">2B</span>
+                            Finding the Antiderivative via the Product Rule
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Consider the function $G(x) = F'(x)\sin(x) - F(x)\cos(x)$. Let's differentiate $G(x)$ line-by-line using the Product Rule $\big((uv)' = u'v + uv'\big)$ and the facts that $(\sin x)' = \cos x$ and $(\cos x)' = -\sin x$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-indigo-100 text-sm overflow-x-auto">
+                            $$\begin{aligned}
+                            G'(x) &= \frac{d}{dx}\big[F'(x)\sin(x)\big] - \frac{d}{dx}\big[F(x)\cos(x)\big] \\[6pt]
+                            &= \big(F''(x)\sin(x) + F'(x)\cos(x)\big) - \big(F'(x)\cos(x) + F(x)(-\sin(x))\big) \\[6pt]
+                            &= F''(x)\sin(x) + \cancel{F'(x)\cos(x)} - \cancel{F'(x)\cos(x)} + F(x)\sin(x) \\[6pt]
+                            &= \big(F''(x) + F(x)\big)\sin(x) \\[6pt]
+                            &= f(x)\sin(x) \qquad \text{(using } F''(x) + F(x) = f(x)\text{)}
+                            \end{aligned}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            We found an exact antiderivative! By the <strong>Fundamental Theorem of Calculus</strong>, we evaluate $G(x)$ at the endpoints $x = \pi$ and $x = 0$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-indigo-100 text-sm overflow-x-auto">
+                            $$\begin{aligned}
+                            I = \int_0^\pi f(x)\sin(x)\,dx &= \Big[F'(x)\sin(x) - F(x)\cos(x)\Big]_0^\pi \\[6pt]
+                            &= \big(F'(\pi)\sin(\pi) - F(\pi)\cos(\pi)\big) - \big(F'(0)\sin(0) - F(0)\cos(0)\big)
+                            \end{aligned}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Substitute the exact trigonometry values <strong>$\sin(\pi) = 0$</strong>, <strong>$\cos(\pi) = -1$</strong>, <strong>$\sin(0) = 0$</strong>, and <strong>$\cos(0) = 1$</strong>:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-indigo-100 text-sm overflow-x-auto">
+                            $$\begin{aligned}
+                            I &= \big(F'(\pi)\cdot 0 - F(\pi)\cdot (-1)\big) - \big(F'(0)\cdot 0 - F(0)\cdot 1\big) \\[4pt]
+                            &= \big(0 + F(\pi)\big) - \big(0 - F(0)\big) \\[4pt]
+                            &= F(\pi) + F(0)
+                            \end{aligned}$$
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-100 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 leading-relaxed">
+                        <strong>Why $I$ Must Be an Integer:</strong> Look at the definition $F(x) = f(x) - f''(x) + f^{(4)}(x) - \cdots + (-1)^n f^{(2n)}(x)$. When we plug in $x = 0$, every term $f^{(2j)}(0)$ is an integer (by Property 1B), so adding and subtracting them gives an integer $F(0) \in \mathbb{Z}$. Likewise, when we plug in $x = \pi$, every term $f^{(2j)}(\pi)$ is an integer (by Property 1C), so $F(\pi) \in \mathbb{Z}$. The sum of two integers is an integer, so <strong>$I = F(\pi) + F(0)$ is an integer</strong>!
+                    </div>
+                </div>
+
+                <!-- STEP 3 PANEL -->
+                <div id="panel-step-3" class="step-panel hidden space-y-6">
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center text-sm">3</span>
+                        <h3 class="text-lg font-bold text-slate-900">Bounding $0 < I < 1$ to Reach a Contradiction</h3>
+                    </div>
+                    <p class="text-slate-600 leading-relaxed">
+                        In Step 2, we proved that $I = \int_0^\pi f(x)\sin(x)\,dx$ is a whole number (integer). Now we will estimate the size of this integral for $x$ between $0$ and $\pi$ and show that when $n$ is large enough, $I$ gets trapped strictly between $0$ and $1$.
+                    </p>
+
+                    <!-- Lower Bound: I > 0 -->
+                    <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-emerald-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-mono">3A</span>
+                            Lower Bound: Why $I > 0$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Pick any number $x$ strictly inside the interval $(0, \pi)$, meaning $0 < x < \pi$. Let's check the sign of each piece of $f(x)\sin(x)$:
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside bg-white rounded-lg p-4 border border-emerald-100">
+                            <li>Since $x > 0$ and $n \ge 1$, we have <strong>$x^n > 0$</strong>.</li>
+                            <li>Since $x < \pi$ and $b > 0$, we have $\pi - x > 0$, so <strong>$a - bx = b\pi - bx = b(\pi - x) > 0$</strong>, and thus <strong>$(a - bx)^n > 0$</strong>.</li>
+                            <li>Since $n!$ is a product of positive integers, <strong>$n! > 0$</strong>.</li>
+                            <li>On the open interval $(0, \pi)$, the sine curve stays strictly above the $x$-axis, so <strong>$\sin(x) > 0$</strong>.</li>
+                        </ul>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Multiplying positive numbers always yields a positive number, so $f(x)\sin(x) > 0$ for every $x \in (0, \pi)$. The area under a strictly positive continuous curve over an interval of positive length $\pi$ must be strictly greater than zero:
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-emerald-100 text-sm text-center font-semibold">
+                            $$I = \int_0^\pi f(x)\sin(x)\,dx > 0$$
+                        </div>
+                    </div>
+
+                    <!-- Upper Bound: I < 1 -->
+                    <div class="bg-amber-50/40 border border-amber-200 rounded-xl p-5 sm:p-6 space-y-3">
+                        <h4 class="font-bold text-amber-950 flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-600 text-white text-xs font-mono">3B</span>
+                            Upper Bound: Why $I < 1$ for Large $n$
+                        </h4>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Still looking at $x \in (0, \pi)$, let's put simple upper limits on each factor in $f(x)\sin(x)$:
+                        </p>
+                        <ul class="text-sm text-slate-700 space-y-1.5 list-disc list-inside bg-white rounded-lg p-4 border border-amber-100">
+                            <li>Because $0 < x < \pi$, raising to the $n$-th power gives <strong>$x^n < \pi^n$</strong>.</li>
+                            <li>Because $bx > 0$, subtracting $bx$ from $a$ makes it smaller: $0 < a - bx < a$, so <strong>$(a - bx)^n < a^n$</strong>.</li>
+                            <li>For all real numbers $x$, the sine function never exceeds $1$: <strong>$\sin(x) \le 1$</strong>.</li>
+                        </ul>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Combining these inequalities bounds the height of our integrand $f(x)\sin(x)$ at every single point $x \in (0, \pi)$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-amber-100 text-sm text-center overflow-x-auto">
+                            $$f(x)\sin(x) = \frac{x^n(a - bx)^n}{n!}\sin(x) < \frac{\pi^n a^n}{n!} \cdot 1 = \frac{(\pi a)^n}{n!}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Geometrically, our curve $y = f(x)\sin(x)$ sits completely underneath the flat horizontal roof $y = \frac{(\pi a)^n}{n!}$ across the interval $[0, \pi]$ of width $\pi$. Therefore, the area under the curve is strictly less than the area of that bounding rectangle ($\text{width} \times \text{height}$):
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-amber-100 text-sm text-center overflow-x-auto">
+                            $$I = \int_0^\pi f(x)\sin(x)\,dx < \int_0^\pi \frac{(\pi a)^n}{n!}\,dx = \pi \cdot \frac{(\pi a)^n}{n!}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>Why does $\frac{\pi(\pi a)^n}{n!}$ shrink below $1$ when $n$ is large?</strong> Let $C = \pi a$ be that fixed constant. Look at what happens to $\frac{C^n}{n!}$ each time we increase $n$ by $1$:
+                        </p>
+                        <div class="bg-white rounded-lg p-4 border border-amber-100 text-sm text-center overflow-x-auto">
+                            $$\frac{C^n}{n!} = \underbrace{\frac{C}{1} \cdot \frac{C}{2} \cdot \frac{C}{3} \cdots \frac{C}{k}}_{\text{fixed number of factors}} \cdot \underbrace{\frac{C}{k+1} \cdot \frac{C}{k+2} \cdots \frac{C}{n}}_{\text{each fraction } < \frac{1}{2} \text{ once } k \ge 2C}$$
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            The numerator multiplies by the <em>same</em> constant $C$ at every step, whereas the denominator multiplies by larger and larger integers ($1, 2, 3, \dots, n$). Once $n$ passes $2C$, every additional step multiplies the fraction by less than $\frac{1}{2}$, driving $\lim_{n \to \infty} \frac{\pi(\pi a)^n}{n!} = 0$. Consequently, we can simply choose $n$ large enough so that:
+                        </p>
+                        <div class="bg-white rounded-lg p-3 border border-amber-100 text-sm text-center font-semibold">
+                            $$\frac{\pi(\pi a)^n}{n!} < 1$$
+                        </div>
+                    </div>
+
+                    <!-- Final Contradiction Box -->
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-5 text-rose-950 text-sm leading-relaxed space-y-2">
+                        <div class="font-bold text-base text-rose-900">The Final Contradiction</div>
+                        <p>
+                            Putting Step 3A and Step 3B together for this large choice of $n$, we have:
+                        </p>
+                        <div class="text-center font-bold text-base py-1">
+                            $$0 < I < 1$$
+                        </div>
+                        <p>
+                            Yet Step 2 proved that <strong>$I$ is an integer</strong>! Look at the number line: the integers are $\dots, -2, -1, 0, 1, 2, \dots$—there is <strong>no integer</strong> strictly between $0$ and $1$. Having an integer $I$ satisfy $0 < I < 1$ is completely impossible. Therefore, our original assumption that $\pi = \frac{a}{b}$ must be false, proving that <strong>$\pi$ is irrational</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Formal Theorem & Q.E.D. Summary -->
+        <section aria-labelledby="conclusion-heading" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 font-semibold">Theorem &amp; Conclusion</span>
+                    <h2 id="conclusion-heading" class="text-xl font-bold text-slate-900 mt-0.5">Summary of the Contradiction</h2>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white font-mono text-xs font-bold tracking-wider">Q.E.D.</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                Combining the arithmetic property from <strong>Step 2</strong> ($I \in \mathbb{Z}$) with the analytic inequality from <strong>Step 3</strong> ($0 < I < 1$ for sufficiently large $n$) yields an impossible integer strictly between $0$ and $1$. Thus, no positive integers $a$ and $b$ can satisfy $\pi = \frac{a}{b}$, establishing that $\pi$ is irrational.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-xs text-slate-500 border-t border-slate-200">
+        Reference: Ivan Niven, <em>"A simple proof that $\pi$ is irrational"</em>, Bulletin of the American Mathematical Society, Vol. 53, No. 6 (1947), p. 509.
+    </footer>
+
+    <script>
+        // Render KaTeX across the document once loaded
+        function renderMathInElementSafe(el) {
+            if (window.renderMathInElement) {
+                renderMathInElement(el, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        // Step-by-step tab switcher
+        function selectStep(stepNum) {
+            document.querySelectorAll('.step-tab').forEach((btn, idx) => {
+                const isSelected = (idx + 1) === stepNum;
+                btn.setAttribute('aria-selected', isSelected);
+                if (isSelected) {
+                    btn.className = 'step-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-indigo-600 text-white shadow-sm';
+                } else {
+                    btn.className = 'step-tab px-4 py-2.5 rounded-xl text-sm font-semibold transition-all bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+                }
+            });
+
+            document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+                if ((idx + 1) === stepNum) {
+                    panel.classList.remove('hidden');
+                    renderMathInElementSafe(panel);
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        window.onload = function () {
+            renderMathInElementSafe(document.body);
+        };
+    </script>
+</body>
+</html>
